@@ -24,3 +24,6 @@ build/
 
 # RemedyBG session files
 *.rdbg
+
+# Sublime Text workspace
+*.sublime-workspace

@@ -1,0 +1,46 @@
+{
+	"folders":
+	[
+		{
+			"path": ".",
+			"folder_exclude_patterns": ["build", ".git"],
+			"file_exclude_patterns": ["*.exe", "*.obj", "*.pdb", "*.ilk"]
+		}
+	],
+	"settings":
+	{
+		"tab_size": 4,
+		"translate_tabs_to_spaces": false,
+		"ensure_newline_at_eof_on_save": true,
+		"trim_trailing_white_space_on_save": true,
+		"default_encoding": "UTF-8"
+	},
+	"build_systems":
+	[
+		{
+			"name": "Build",
+			"shell_cmd": "cd code && build.bat",
+			"working_dir": "$project_path",
+			"file_regex": "^(.+)\\((\\d+)\\)\\s*:\\s*(.*)",
+			"selector": "source.c++, source.c",
+			"variants":
+			[
+				{
+					"name": "Build and Run",
+					"shell_cmd": "cd code && build.bat && cd ..\\build && win32_handmade.exe"
+				},
+				{
+					"name": "Debug with RemedyBG",
+					"shell_cmd": "cd misc\\debug && debug.bat"
+				}
+			]
+		},
+		{
+			"name": "Clean Build",
+			"shell_cmd": "rmdir /s /q build 2>nul & cd code && build.bat",
+			"working_dir": "$project_path",
+			"file_regex": "^(.+)\\((\\d+)\\)\\s*:\\s*(.*)",
+			"selector": "source.c++, source.c"
+		}
+	]
+}
